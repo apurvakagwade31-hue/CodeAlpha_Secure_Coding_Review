@@ -1,0 +1,104 @@
+# SECURITY CODE REVIEW REPORT
+
+## Project Title: Secure Login System
+
+**Internship:** CodeAlpha – Cyber Security  
+**Task:** Task 3 – Secure Coding Review  
+**Programming Language:** Python  
+**Database:** SQLite  
+**Project Type:** Login and Registration System
+
+---
+
+ 1. Introduction
+
+The Secure Login System is a Python-based application that allows users to register and log in using a username and password.
+
+The main objective of this project is to identify security vulnerabilities in the application and improve the code by following secure coding practices.
+
+2. Project Features
+
+- User Registration
+- User Login
+- Password Hashing
+- Password Validation
+- SQL Injection Protection
+- Secure Password Verification
+- SQLite Database Connectivity
+
+ 3. Security Vulnerabilities Identified
+
+During the initial code review, the following security weaknesses were identified:
+
+**1. Weak Password Hashing**
+
+The initial program used SHA-256 directly to store password hashes. This is not recommended for password storage because it is too fast.
+
+**2. No Unique Salt**
+
+The initial program did not use a unique salt for each password. This could make identical passwords produce identical hashes.
+
+**3. Password Validation**
+
+The initial program had limited password validation. Strong password requirements were needed.
+
+4. Security Improvements Implemented
+
+The following improvements were implemented in the updated application:
+
+**1. PBKDF2 Password Hashing**
+
+Replaced direct SHA-256 hashing with PBKDF2-HMAC-SHA256 using 600,000 iterations.
+
+**2. Unique Salt Generation**
+
+Used Python's `secrets` module to generate a unique random salt for every registered user.
+
+**3. Strong Password Validation**
+
+The system checks that the password contains:
+- At least 8 characters
+- One uppercase letter
+- One lowercase letter
+- One number
+- One special character
+
+**4. SQL Injection Protection**
+
+Used parameterized SQL queries to prevent SQL injection through user input.
+
+**5. Secure Password Comparison**
+
+Used `hmac.compare_digest()` to compare password hashes safely.
+
+5. Testing Performed
+
+The following tests were performed on the application:
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| User Registration | Registration successful | Passed |
+| Correct Login | Login successful | Passed |
+| Incorrect Password | Login rejected | Passed |
+| Password Validation | Weak password rejected | Implemented |
+
+ 6. Tools and Technologies Used
+
+- Python 3
+- Visual Studio Code
+- SQLite Database
+- Python hashlib Module
+- Python secrets Module
+- Python hmac Module
+- Python re Module
+
+7. Conclusion
+
+This project helped identify and improve security weaknesses in a basic login application.
+
+By implementing password hashing, unique salt generation, password validation and parameterized SQL queries, the application follows better secure coding practices.
+
+This project improved my understanding of application security, vulnerability identification and secure software development.
+
+**Submitted By:** Apurva Anil Kagwade  
+**Organization:** CodeAlpha
